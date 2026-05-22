@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieID - Komunitas Pecinta Makanan Terbesar di Indonesia</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Supabase CDN JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-hat-chef text-white"></i>
+                <!-- Placeholder icon, fontawesome pro has hat-chef, we'll use a generic icon or SVG if needed, let's use a heart/utensils -->
+                <i class="fa-solid fa-utensils"></i> FoodieID
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resep.html">Resep</a></li>
+                    <li class="nav-item"><a class="nav-link" href="review.html">Review</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Event</a></li>
+                    <li class="nav-item"><a class="nav-link" href="forum.html">Forum</a></li>
+                </ul>
+            </div>
+            <ul class="navbar-nav ms-auto" id="auth-links">
+                <!-- Dynamically populated by data.js -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+
+            <div class="hero-dark">
+
+                <div class="hero-content">
+
+                    <h1 class="hero-title">
+                        <i class="fa-solid fa-utensils"></i>
+                        FoodieID
+                    </h1>
+
+                    <p class="hero-desc">
+                        Temukan resep, review, dan inspirasi
+                        kuliner setiap hari
+                    </p>
+
+                    <div class="hero-search">
+
+                        <input type="text" placeholder="Mau Masak Apa Hari Ini?">
+
+                        <button>
+                            Cari
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Quick Links -->
+        <div class="container mt-4">
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="resep.html" class="btn btn-warning text-white rounded-pill px-4"><i
+                        class="fa-solid fa-plus"></i> Tulis Resep</a>
+                <a href="review.html" class="btn btn-warning text-white rounded-pill px-4"><i
+                        class="fa-solid fa-star"></i> Lihat Review</a>
+                <a href="resep.html" class="btn btn-warning text-white rounded-pill px-4"><i
+                        class="fa-solid fa-search"></i> Cari Resep</a>
+                <a href="forum.html" class="btn btn-warning text-white rounded-pill px-4"><i
+                        class="fa-solid fa-comments"></i> Diskusi</a>
+            </div>
+        </div>
+
+        <!-- Recipe of the day -->
+        <section class="container mt-5">
+            <h4 class="fw-bold mb-3">Recipe of The Day</h4>
+            <div id="recipeOfDayContainer"></div>
+        </section>
+
+        <!-- Trending -->
+        <section class="container mt-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="fw-bold m-0">Trending Sekarang</h4>
+                <a href="resep.html" class="btn btn-sm btn-outline-warning rounded-pill">Lihat Semua</a>
+            </div>
+            <div class="row" id="trending-container">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="footer-logo">
+                        <i class="fa-solid fa-utensils"></i> FoodieID
+                    </div>
+                    <p class="text-muted small">FoodieID adalah Komunitas pecinta makanan terbesar di Indonesia.</p>
+                </div>
+                <div class="col-md-2 mb-4 footer-links">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="resep.html">Resep</a></li>
+                        <li><a href="review.html">Review</a></li>
+                        <li><a href="event.html">Event</a></li>
+                        <li><a href="forum.html">Forum</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4 footer-links">
+                    <ul>
+                        <li><a href="#">Tulis Resep</a></li>
+                        <li><a href="#">Tulis Review</a></li>
+                        <li><a href="#">Diskusi</a></li>
+                        <li><a href="#">Bookmark</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-2 mb-4 footer-links">
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter / X</a></li>
+                        <li><a href="#">Email</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-4 text-muted small border-top pt-3 border-secondary">
+                © 2026 FoodieID. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>

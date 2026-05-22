@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Restoran - FoodieID</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body style="background:#f8f9fa;">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-utensils"></i> FoodieID
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="resep.html" style="font-weight:700;">Resep</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="review.html">Review</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Event</a></li>
+                    <li class="nav-item"><a class="nav-link" href="forum.html">Forum</a></li>
+                </ul>
+            </div>
+            <ul class="navbar-nav ms-auto" id="auth-links">
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="heroImage"
+        style="
+            height:400px;
+            background-size:cover;
+            background-position:center;
+            position:relative;
+        ">
+
+        <div style="
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,0.45);
+        "></div>
+
+        <div class="container h-100 d-flex flex-column justify-content-end pb-5 position-relative text-white">
+
+            <h1 id="storeName" class="fw-bold display-5">
+                Nama Restoran
+            </h1>
+
+            <div class="d-flex gap-3 flex-wrap">
+
+                <span class="badge bg-warning text-dark fs-6">
+                    <i class="fa-solid fa-star"></i>
+                    <span id="storeRating">0</span>
+                </span>
+
+                <span class="badge bg-light text-dark fs-6">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="storeLocation">Indonesia</span>
+                </span>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="container py-5">
+
+        <div class="row">
+
+            <!-- LEFT -->
+            <div class="col-lg-8">
+
+                <!-- Deskripsi -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-3">
+                            Tentang Restoran
+                        </h4>
+
+                        <p id="storeDescription" class="text-muted">
+                            Deskripsi restoran...
+                        </p>
+
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold mb-4">
+                            Menu Favorit
+                        </h4>
+
+                        <div id="menuContainer"
+                            class="row">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-lg-4">
+
+                <div class="card border-0 shadow-sm rounded-4">
+                    <div class="card-body p-4">
+
+                        <h5 class="fw-bold mb-4">
+                            Informasi
+                        </h5>
+
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                Pengulas
+                            </small>
+
+                            <div id="storeAuthor"
+                                class="fw-semibold">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                Rating
+                            </small>
+
+                            <div class="fw-semibold">
+                                ⭐ <span id="storeRatingText"></span>/5
+                            </div>
+                        </div>
+
+                        <div>
+                            <small class="text-muted">
+                                Lokasi
+                            </small>
+
+                            <div id="storeLocationText"
+                                class="fw-semibold">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="js/data.js"></script>
+    <script src="js/review-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+.forum-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 20px;
+    background: white;
+    transition: 0.3s;
+}
+
+.forum-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.forum-content {
+    padding: 20px;
+    flex: 1;
+}
+
+.forum-img {
+    width: 250px;
+    object-fit: cover;
+}

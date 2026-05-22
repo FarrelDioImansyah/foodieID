@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FoodieID</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!--Si mple Navbar for Admin -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm" style="background-color: white !important;">
+        <div class="container d-flex justify-content-between">
+            <a class="navbar-brand text-warning" href="index.html" style="color: var(--primary-color) !important;">
+                <i class="fa-solid fa-utensils"></i> FoodieID Admin
+            </a>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link text-dark" href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h2 class="text-center fw-bold mb-5">Admin Dashboard</h2>
+
+        <!-- Stats -->
+        <div class="row mb-5 text-center" id="admin-stats">
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 h-100 p-3 rounded-4 d-flex flex-row align-items-center justify-content-between">
+                    <div class="text-start">
+                        <div class="text-muted small">Resep Pending</div>
+                        <div class="fs-1 fw-bold" id="stat-resep">0</div>
+                    </div>
+                    <i class="fa-solid fa-book-open text-warning fs-1" style="color: var(--primary-color) !important;"></i>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 h-100 p-3 rounded-4 d-flex flex-row align-items-center justify-content-between">
+                    <div class="text-start">
+                        <div class="text-muted small">Review pending</div>
+                        <div class="fs-1 fw-bold" id="stat-review">0</div>
+                    </div>
+                    <i class="fa-regular fa-star text-warning fs-1" style="color: var(--primary-color) !important;"></i>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 h-100 p-3 rounded-4 d-flex flex-row align-items-center justify-content-between">
+                    <div class="text-start">
+                        <div class="text-muted small">Event pending</div>
+                        <div class="fs-1 fw-bold" id="stat-event">0</div>
+                    </div>
+                    <i class="fa-regular fa-calendar text-warning fs-1" style="color: var(--primary-color) !important;"></i>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 h-100 p-3 rounded-4 d-flex flex-row align-items-center justify-content-between">
+                    <div class="text-start">
+                        <div class="text-muted small">Total Member</div>
+                        <div class="fs-1 fw-bold" id="stat-member">0</div>
+                    </div>
+                    <i class="fa-solid fa-users text-warning fs-1" style="color: var(--primary-color) !important;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Box -->
+        <div class="card shadow-sm border-0 p-4 rounded-4">
+            <div class="text-muted mb-3">Manajemen Konten</div>
+            
+            <div class="admin-tabs mb-4">
+                <div class="admin-tab active" data-tab="resep" onclick="switchTab('resep')">Resep</div>
+                <div class="admin-tab" data-tab="review" onclick="switchTab('review')">Review</div>
+                <div class="admin-tab" data-tab="event" onclick="switchTab('event')">Event</div>
+                <div class="admin-tab" data-tab="pengguna" onclick="switchTab('pengguna')">Pengguna</div>
+                <div class="admin-tab" data-tab="laporan" onclick="switchTab('laporan')">Laporan</div>
+            </div>
+
+            <div class="input-group mb-4" style="border-radius: 25px; overflow: hidden; border: 1px solid #ddd; background: #f8f9fa;">
+                <span class="input-group-text border-0 bg-transparent"><i class="fa-solid fa-search"></i></span>
+                <input type="text" class="form-control border-0 bg-transparent" placeholder="Cari...">
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr class="text-muted small">
+                            <th>Nama <span id="col-name">Resep</span></th>
+                            <th>Pengunggah</th>
+                            <th>Tanggal</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</script>
+</body>
+</html>

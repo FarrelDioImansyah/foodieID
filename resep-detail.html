@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Resep - FoodieID</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Poppins -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/resep-detail.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-utensils"></i> FoodieID
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="resep.html" style="font-weight:700;">Resep</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="review.html">Review</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Event</a></li>
+                    <li class="nav-item"><a class="nav-link" href="forum.html">Forum</a></li>
+                </ul>
+            </div>
+            <ul class="navbar-nav ms-auto" id="auth-links">
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Recipe Hero Section -->
+    <section class="recipe-hero mb-5" id="recipeHeroImage"
+        style="background-image: url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=80');">
+        <div class="hero-content text-white">
+            <div class="container">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="badge-rating">
+                        <i class="fa-solid fa-star me-1 text-warning"></i>
+                        <span id="recipeRatingBadge">0</span>
+                    </span>
+                    <span class="badge-category" id="recipeAuthorBadge"><i
+                            class="fa-solid fa-circle-user me-1 text-white"></i> Chef Juna</span>
+                </div>
+                <h1 class="display-5 fw-bold mb-0 text-white" id="recipeTitle">Nasi Goreng Seafood Pedas</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="container mb-5">
+        <div class="row">
+            <!-- Left Side: Recipe content -->
+            <div class="col-lg-8">
+                <!-- Meta Info Card -->
+                <div class="card meta-card mb-4 overflow-hidden">
+                    <div class="card-body p-0">
+                        <div class="row g-0">
+                            <div class="col-4 meta-item">
+                                <div class="meta-value" id="metaViews">80</div>
+                                <div class="meta-label">Dilihat</div>
+                            </div>
+                            <div class="col-4 meta-item">
+                                <div class="meta-value" id="metaLikes">989</div>
+                                <div class="meta-label">Suka</div>
+                            </div>
+                            <div class="col-4 meta-item">
+                                <div class="meta-value" id="metaPortion">4 Orang</div>
+                                <div class="meta-label">Porsi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bahan-Bahan (Ingredients) -->
+                <div class="card meta-card p-4 mb-4">
+                    <h4 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-basket-shopping text-warning me-2"></i>
+                        Bahan-Bahan</h4>
+                    <p class="text-muted small mb-4">Centang bahan yang sudah kamu persiapkan untuk mempermudah memasak:
+                    </p>
+                    <div id="ingredientsList">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Langkah Memasak (Instructions) -->
+                <div class="card meta-card p-4 mb-4">
+                    <h4 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-kitchen-set text-warning me-2"></i>
+                        Langkah-Langkah Memasak</h4>
+                    <div class="instruction-list" id="instructionsList">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Comments / Review Area -->
+                <div class="card meta-card p-4 mb-4">
+                    <h4 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-comments text-warning me-2"></i> Diskusi &
+                        Ulasan (<span id="commentsCount">0</span>)</h4>
+
+                    <!-- Write Comment Form -->
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="comment-avatar" id="userAvatar">U</div>
+                        <div class="flex-grow-1">
+                            <form id="commentForm">
+                                <textarea class="form-control rounded-3 border-secondary-subtle p-3 mb-2"
+                                    id="commentText" rows="3" placeholder="Bagikan pendapatmu tentang resep ini..."
+                                    required></textarea>
+                                <button type="submit" class="btn btn-warning text-white fw-bold px-4 rounded-pill"
+                                    style="background-color: var(--primary-color); border: none;">Kirim Ulasan</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Comments List -->
+                    <div id="commentsList" class="d-flex flex-column gap-3">
+                        <!-- Dynamic comments here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Sidebar interactions & Supabase Connection -->
+            <div class="col-lg-4">
+                <!-- Action Buttons Card -->
+                <div class="card meta-card p-4 mb-4 text-center">
+                    <h5 class="fw-bold mb-3 text-dark">Suka dengan resep ini?</h5>
+                    <p class="text-muted small mb-4">Bantu Chef dan kreator resep ini dengan memberikan tanda suka atau
+                        simpan untuk dimasak nanti!</p>
+                    <div class="d-flex flex-column gap-2">
+                        <button class="btn btn-warning text-white action-btn w-100 fs-5 py-2 shadow-sm" id="btnLike"
+                            onclick="likeRecipe()" style="background-color: var(--primary-color); border: none;">
+                            <i class="fa-solid fa-heart me-2"></i> Beri Suka
+                        </button>
+                        <button class="btn action-btn action-btn-outline w-100 py-2" id="btnBookmark"
+                            onclick="bookmarkRecipe()">
+                            <i class="fa-regular fa-bookmark me-2"></i> Simpan Resep
+                        </button>
+                        <button class="btn action-btn btn-light w-100 py-2 border text-muted" onclick="shareRecipe()">
+                            <i class="fa-solid fa-share-nodes me-2"></i> Bagikan Resep
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-center gap-2 mb-4 mt-4" id="ratingStars">
+
+                        <i class="fa-regular fa-star fs-4 text-warning rating-star" data-rating="1"></i>
+
+                        <i class="fa-regular fa-star fs-4 text-warning rating-star" data-rating="2"></i>
+
+                        <i class="fa-regular fa-star fs-4 text-warning rating-star" data-rating="3"></i>
+
+                        <i class="fa-regular fa-star fs-4 text-warning rating-star" data-rating="4"></i>
+
+                        <i class="fa-regular fa-star fs-4 text-warning rating-star" data-rating="5"></i>
+
+                    </div>
+
+                    <p class="small text-muted mb-3" id="ratingText">
+                        Belum ada rating
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container text-center text-muted small border-top pt-3 border-secondary">
+            © 2026 FoodieID. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/resep-detail.js"></script>
+</body>
+
+</html>
