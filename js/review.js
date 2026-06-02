@@ -19,7 +19,7 @@ function renderReviews(reviews) {
     }
 
     container.innerHTML = approved.map(review => `
-                <div class="col-md-4 mb-4 review-card-item" data-name="${review.restaurant.toLowerCase()}">
+                <div class="col-md-4 mb-4 review-card-item" data-name="${review.restaurant.toLowerCase()}" data-category="${review.category || 'Restoran'}">
 
     <div class="review-card card h-100"
         onclick="window.location.href='review-detail.html?id=${review.id}'"
@@ -75,6 +75,19 @@ function filterReviews(query) {
         card.style.display = card.dataset.name.includes(query.toLowerCase()) ? '' : 'none';
     });
 }
+
+function filterReviewsByCategory(btn, category) {
+    document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    
+    document.querySelectorAll('.review-card-item').forEach(card => {
+        if (category === 'Semua') {
+            card.style.display = '';
+        } else {
+            card.style.display = card.dataset.category === category ? '' : 'none';
+        }
+    });
+}
 function convertToBase64(file) {
     return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -108,6 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const newReview = {
                 id: Date.now(),
                 restaurant: document.getElementById('reviewRestaurant').value,
+                category: document.getElementById('reviewCategory').value,
                 location: document.getElementById('reviewLocation').value,
                 rating: parseFloat(document.getElementById('reviewRating').value),
                 author: user.username,
@@ -133,4 +147,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
+
+    window.addEventListener('storage', async (event) => {
+        if (event.key === 'foodie_reviews') {
+            const reviews = await db.getReviews();
+            renderReviews(reviews);
+        }
+    });
 });

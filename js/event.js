@@ -9,7 +9,7 @@ function renderEvents(events) {
     }
 
     container.innerHTML = approved.map(event => `
-                <div class="event-card event-item" data-title="${event.title.toLowerCase()}">
+                <div class="event-card event-item" data-title="${event.title.toLowerCase()}" data-category="${event.category || 'Workshop'}">
                     <img src="${event.image}" alt="${event.title}" class="event-img-left">
                     <div class="event-body">
                         <div>
@@ -43,7 +43,7 @@ function renderEvents(events) {
                                 <small class="text-muted d-block mb-1">Harga Tiket</small>
                                 <span class="price-badge">${event.price}</span>
                             </div>
-                            <button class="btn text-white fw-bold px-4 py-2 rounded-pill" style="background-color:var(--secondary-color);">
+                            <button class="btn text-white fw-bold px-4 py-2 rounded-pill" style="background-color:var(--secondary-color);" onclick="window.location.href='event-detail.html?id=${event.id}'">
                                 <i class="fa-solid fa-ticket me-1"></i> Lihat Detail
                             </button>
                         </div>
@@ -55,6 +55,19 @@ function renderEvents(events) {
 function filterEvents(query) {
     document.querySelectorAll('.event-item').forEach(card => {
         card.style.display = card.dataset.title.includes(query.toLowerCase()) ? '' : 'none';
+    });
+}
+
+function filterEventsByCategory(btn, category) {
+    document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    
+    document.querySelectorAll('.event-item').forEach(card => {
+        if (category === 'Semua') {
+            card.style.display = '';
+        } else {
+            card.style.display = card.dataset.category === category ? '' : 'none';
+        }
     });
 }
 

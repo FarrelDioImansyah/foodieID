@@ -62,11 +62,11 @@
             </div>
 
             <div class="filter-tags">
-                <button class="tag active">Semua</button>
-                <button class="tag">Festival</button>
-                <button class="tag">Workshop</button>
-                <button class="tag">Kompetisi</button>
-                <button class="tag">Bazzar</button>
+                <button class="tag active" onclick="filterForumsByCategory(this, 'Semua')">Semua</button>
+                <button class="tag" onclick="filterForumsByCategory(this, 'Kuliner')">Kuliner</button>
+                <button class="tag" onclick="filterForumsByCategory(this, 'Restoran')">Restoran</button>
+                <button class="tag" onclick="filterForumsByCategory(this, 'Travel')">Travel</button>
+                <button class="tag" onclick="filterForumsByCategory(this, 'Lifestyle')">Lifestyle</button>
             </div>
         </div>
 
@@ -85,6 +85,16 @@
                 </div>
                 <div class="modal-body">
                     <form id="addForumForm">
+                        <div class="mb-3">
+                            <label class="form-label">Kategori Topik</label>
+                            <select id="forumCategory" class="form-control" required>
+                                <option value="" disabled selected>Pilih Kategori</option>
+                                <option value="Kuliner">Kuliner</option>
+                                <option value="Restoran">Restoran</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Lifestyle">Lifestyle</option>
+                            </select>
+                        </div>
                         <div class="mb-3">
                             <label class="form-label">Judul Topik</label>
                             <input type="text" id="forumTitle" class="form-control" required>

@@ -53,6 +53,7 @@ function initData() {
             {
                 id: 1,
                 title: 'Nasi Goreng Seafood Pedas',
+                category: 'Makanan Utama',
                 author: 'Chef Juna',
                 rating: 4.93,
                 likes: 989,
@@ -82,6 +83,7 @@ function initData() {
             {
                 id: 2,
                 title: 'Soto Betawi',
+                category: 'Sup',
                 author: 'User123',
                 rating: 4.5,
                 likes: 500,
@@ -109,6 +111,7 @@ function initData() {
             {
                 id: 3,
                 title: 'Resep Daging Rendang',
+                category: 'Makanan Utama',
                 author: 'Ibu Ani',
                 rating: 5.0,
                 likes: 1200,
@@ -136,24 +139,32 @@ function initData() {
 
     if (!localStorage.getItem('foodie_events')) {
         const events = [
-            { id: 1, title: 'Workshop bu Rusdi', location: 'Lapangan Merah PENS', date: '17 Apr - 18 Apr', time: '10:00 - 22:00 WIB', attendees: 5000, price: 'Gratis', image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80', status: 'approved' },
-            { id: 2, title: 'Masak Bareng Chef Juna', location: 'Surabaya Town Square', date: '20 Mei', time: '15:00 - 18:00 WIB', attendees: 200, price: 'Rp 50.000', image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80', status: 'pending' }
+            { id: 1, title: 'Workshop bu Rusdi', category: 'Workshop', location: 'Lapangan Merah PENS', date: '17 Apr - 18 Apr', time: '10:00 - 22:00 WIB', attendees: 5000, price: 'Gratis', image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80', description: 'Bergabunglah dalam workshop kuliner eksklusif bersama Chef Rusdi. Pelajari teknik memasak tradisional dan modern yang akan meningkatkan skill kuliner Anda. Event ini akan menghadirkan demonstrasi langsung, sesi tanya jawab, dan kesempatan networking dengan chef profesional dan food enthusiast lainnya.', status: 'approved' },
+            { id: 2, title: 'Masak Bareng Chef Juna', category: 'Workshop', location: 'Surabaya Town Square', date: '20 Mei', time: '15:00 - 18:00 WIB', attendees: 200, price: 'Rp 50.000', image: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80', description: 'Acara seru masak bersama Chef Juna yang terkenal dengan kreativitasnya dalam menciptakan resep fusion. Peserta akan diajarkan cara membuat hidangan spesial yang mudah diikuti namun tetap mengesankan. Termasuk live cooking demo, tasting session, dan goodie bag.', status: 'pending' }
         ];
         localStorage.setItem('foodie_events', JSON.stringify(events));
     }
 
     if (!localStorage.getItem('foodie_forums')) {
         const forums = [
-            { id: 1, title: 'Makanan paling enak di daerah surabaya', description: 'Tips makanan yang enak di surabaya dong', author: 'Chef dio', date: '17 Apr - 18 Apr', replies: 250, views: 32, image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80' },
-            { id: 2, title: 'Rekomendasi tempat makan murah di Jakarta', description: 'Ada yang tau?', author: 'user123', date: '20 Mei - 21 Mei', replies: 50, views: 120, image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80' }
+            { id: 1, title: 'Makanan paling enak di daerah surabaya', category: 'Kuliner', description: 'Tips makanan yang enak di surabaya dong', author: 'Chef dio', date: '17 Apr - 18 Apr', replies: 250, views: 32, image: 'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80' },
+            { id: 2, title: 'Rekomendasi tempat makan murah di Jakarta', category: 'Restoran', description: 'Ada yang tau?', author: 'user123', date: '20 Mei - 21 Mei', replies: 50, views: 120, image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80' }
         ];
         localStorage.setItem('foodie_forums', JSON.stringify(forums));
     }
 
+    const existingForums = JSON.parse(localStorage.getItem('foodie_forums')) || [];
+    existingForums.forEach(forum => {
+        const commentsKey = `foodie_comments_forum_${forum.id}`;
+        if (!localStorage.getItem(commentsKey)) {
+            localStorage.setItem(commentsKey, JSON.stringify([]));
+        }
+    });
+
     if (!localStorage.getItem('foodie_reviews')) {
         const reviews = [
-            { id: 1, restaurant: 'Warung Bu Nani', location: 'Surabaya Timur', rating: 4.9, author: 'Chef dio', status: 'approved', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80' },
-            { id: 2, restaurant: 'Sate Pak Kumis', location: 'Jakarta Selatan', rating: 4.5, author: 'user123', status: 'pending', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80' }
+            { id: 1, restaurant: 'Warung Bu Nani', category: 'Restoran', location: 'Surabaya Timur', rating: 4.9, author: 'Chef dio', status: 'approved', image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80' },
+            { id: 2, restaurant: 'Sate Pak Kumis', category: 'Kaki Lima', location: 'Jakarta Selatan', rating: 4.5, author: 'user123', status: 'pending', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80' }
         ];
         localStorage.setItem('foodie_reviews', JSON.stringify(reviews));
     }
@@ -293,6 +304,49 @@ const db = {
         const forums = JSON.parse(localStorage.getItem('foodie_forums')) || [];
         forums.unshift(forum);
         localStorage.setItem('foodie_forums', JSON.stringify(forums));
+        return true;
+    },
+
+    async updateForum(id, updatedFields) {
+        if (db.isCloud()) {
+            const { data, error } = await supabaseClient.from('forums').update(updatedFields).eq('id', id);
+            if (error) throw new Error(error.message);
+            return true;
+        }
+        const forums = JSON.parse(localStorage.getItem('foodie_forums')) || [];
+        const idx = forums.findIndex(f => f.id == id);
+        if (idx !== -1) {
+            forums[idx] = { ...forums[idx], ...updatedFields };
+            localStorage.setItem('foodie_forums', JSON.stringify(forums));
+        }
+        return true;
+    },
+
+    async getForumComments(forumId) {
+        if (db.isCloud()) {
+            const { data, error } = await supabaseClient.from('forum_comments').select('*').eq('forum_id', forumId).order('id', { ascending: true });
+            if (!error && data) return data;
+        }
+        return JSON.parse(localStorage.getItem(`foodie_comments_forum_${forumId}`)) || [];
+    },
+
+    async addForumComment(forumId, comment) {
+        if (db.isCloud()) {
+            const supabaseClientComment = {
+                forum_id: forumId,
+                username: comment.username,
+                text: comment.text,
+                date: comment.date
+            };
+            const { data, error } = await supabaseClient.from('forum_comments').insert([supabaseClientComment]);
+            if (error) throw new Error(error.message);
+            return true;
+        }
+        const commentsKey = `foodie_comments_forum_${forumId}`;
+        const comments = JSON.parse(localStorage.getItem(commentsKey)) || [];
+        comment.id = comments.length ? comments[comments.length - 1].id + 1 : 1;
+        comments.push(comment);
+        localStorage.setItem(commentsKey, JSON.stringify(comments));
         return true;
     },
 

@@ -6,8 +6,16 @@ const reviewId =
 
 async function loadStoreDetail() {
 
-    const reviews =
-        await db.getReviews();
+    let reviews =
+        JSON.parse(localStorage.getItem('foodie_reviews'));
+
+    if (!reviews) {
+        reviews = await db.getReviews();
+        localStorage.setItem(
+            'foodie_reviews',
+            JSON.stringify(reviews)
+        );
+    }
 
     const store =
         reviews.find(r => r.id === reviewId);
@@ -54,7 +62,6 @@ async function loadStoreDetail() {
         .innerText =
         store.location || 'Indonesia';
 
-    // menu dummy
     const menuContainer =
         document.getElementById('menuContainer');
 
@@ -67,22 +74,121 @@ async function loadStoreDetail() {
 
     menuContainer.innerHTML =
         menus.map(menu => `
-                    <div class="col-md-6 mb-3">
+            <div class="col-md-6 mb-3">
+                <div class="border rounded-4 p-3 h-100">
+                    <h6 class="fw-bold mb-1">${menu}</h6>
+                    <small class="text-muted">
+                        Menu favorit pelanggan
+                    </small>
+                </div>
+            </div>
+        `).join('');
 
-                        <div class="border rounded-4 p-3 h-100">
+    initRestaurantRating(store);
+}
 
-                            <h6 class="fw-bold mb-1">
-                                ${menu}
-                            </h6>
+function initRestaurantRating(store) {
 
-                            <small class="text-muted">
-                                Menu favorit pelanggan
-                            </small>
+    const user =
+        JSON.parse(localStorage.getItem('foodie_currentUser'));
 
-                        </div>
+    if (!user) return;
 
-                    </div>
-                `).join('');
+    let reviews =
+        JSON.parse(localStorage.getItem('foodie_reviews')) || [];
+
+    const currentReview =
+        reviews.find(r => r.id === store.id);
+
+    if (
+        currentReview &&
+        currentReview.ratings &&
+        currentReview.ratings[user.username]
+    ) {
+
+        const myRating =
+            currentReview.ratings[user.username];
+
+        updateStars(myRating);
+
+        document.getElementById('ratingText').innerText =
+            `Kamu memberi ${myRating} bintang`;
+    }
+
+    const stars =
+        document.querySelectorAll('.rating-star');
+
+    stars.forEach(star => {
+
+        star.addEventListener('click', () => {
+
+            const rating =
+                parseInt(star.dataset.rating);
+
+            let reviews =
+                JSON.parse(localStorage.getItem('foodie_reviews')) || [];
+
+            const index =
+                reviews.findIndex(r => r.id === store.id);
+
+            if (index === -1) return;
+
+            if (!reviews[index].ratings) {
+                reviews[index].ratings = {};
+            }
+
+            reviews[index].ratings[user.username] =
+                rating;
+
+            const values =
+                Object.values(reviews[index].ratings);
+
+            const avg =
+                values.reduce((a, b) => a + b, 0) /
+                values.length;
+
+            reviews[index].rating =
+                Number(avg.toFixed(1));
+
+            localStorage.setItem(
+                'foodie_reviews',
+                JSON.stringify(reviews)
+            );
+
+            updateStars(rating);
+
+            document.getElementById('ratingText').innerText =
+                `Kamu memberi ${rating} bintang`;
+
+            document.getElementById('storeRating').innerText =
+                avg.toFixed(1);
+
+            document.getElementById('storeRatingText').innerText =
+                avg.toFixed(1);
+        });
+    });
+}
+
+function updateStars(rating) {
+
+    document
+        .querySelectorAll('.rating-star')
+        .forEach(star => {
+
+            const value =
+                parseInt(star.dataset.rating);
+
+            if (value <= rating) {
+
+                star.classList.remove('fa-regular');
+                star.classList.add('fa-solid');
+
+            } else {
+
+                star.classList.remove('fa-solid');
+                star.classList.add('fa-regular');
+            }
+        });
 }
 
 loadStoreDetail();

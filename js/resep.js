@@ -31,7 +31,7 @@ function renderRecipes(recipes) {
         const bkClass = isBookmarked ? 'fa-solid' : 'fa-regular';
         const bkStyle = isBookmarked ? 'style="color: #ff9f29;"' : '';
         return `
-                <div class="col-md-4 mb-4 recipe-card-item" data-title="${recipe.title.toLowerCase()}">
+                <div class="col-md-4 mb-4 recipe-card-item" data-title="${recipe.title.toLowerCase()}" data-category="${recipe.category || 'Makanan Utama'}">
                     <div class="card h-100 position-relative border-0 shadow-sm rounded-4 overflow-hidden" style="transition: all 0.3s ease; cursor: pointer;" onclick="window.location.href='resep-detail.html?id=${recipe.id}'">
                         <div class="position-absolute" style="top:15px;right:15px;color:rgba(255,255,255,0.9);font-size:1.3rem;text-shadow:0 2px 4px rgba(0,0,0,0.3);z-index:10;">
                             <i class="${bkClass} fa-bookmark" ${bkStyle} onclick="event.stopPropagation();toggleBookmark(${recipe.id}, this)"></i>
@@ -64,6 +64,16 @@ function filterRecipes(query) {
 function filterByTag(btn, tag) {
     document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
+    
+    const cards = document.querySelectorAll('.recipe-card-item');
+    cards.forEach(card => {
+        if (tag === 'semua') {
+            card.style.display = '';
+        } else {
+            const category = card.dataset.category;
+            card.style.display = category === tag ? '' : 'none';
+        }
+    });
 }
 function convertToBase64(file) {
     return new Promise((resolve, reject) => {
@@ -101,6 +111,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const newRecipe = {
                 id: Date.now(),
                 title: document.getElementById('recipeTitle').value,
+                category: document.getElementById('recipeCategory').value,
                 author: user.username,
                 rating: 0,
                 likes: 0,
@@ -141,4 +152,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
+
+    window.addEventListener('storage', async (event) => {
+        if (event.key === 'foodie_recipes') {
+            allRecipes = await db.getRecipes();
+            renderRecipes(allRecipes);
+        }
+    });
 });
